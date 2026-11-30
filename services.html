@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Services | Jay Digital Marketing Hub™</title>
+<meta name="description" content="Websites, Google Business Profile, local SEO, social media, Reels and automation.">
+<link rel="icon" href="logo-j.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top dark"><div class="wrap bar">
+  <a class="logo" href="index.html"><img src="logo-j.png" alt="" width="38" height="38"><span>Jay Digital Marketing Hub<sup>™</sup></span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav id="nav"><a href="index.html">Home</a><a href="services.html" class="on">Services</a><a href="packages.html">Packages</a><a href="work.html">Work</a><a href="about.html">About</a><a class="btn" href="contact.html">Get a quote</a></nav>
+</div></header>
+<main>
+  <div class="dark head"><div class="wrap"><h1>Services</h1><p class="lead">Everything a local business needs online, in one place.</p></div></div>
+  <div class="wrap sec"><div class="tabs" id="tabs" role="group" aria-label="Filter services"></div><div class="grid g3" id="svc"></div></div>
+</main>
+<footer class="dark"><div class="wrap cols">
+  <div><div class="box"><img src="omadhava-footer.jpg" alt="Omadhava™: Innovate, Build, Grow" width="210"></div><p>Jay Digital Marketing Hub™ is a product of Omadhava™.</p></div>
+  <div><a href="index.html">Home</a><a href="services.html">Services</a><a href="packages.html">Packages</a><a href="work.html">Work</a><a href="about.html">About</a></div>
+  <div><a href="https://wa.me/917067763466">WhatsApp</a><a href="tel:+917067763466">+91 70677 63466</a><a href="https://www.instagram.com/jaymarketinghub_/" target="_blank" rel="noopener">@jaymarketinghub_</a><p>© 2026 Omadhava™</p></div>
+</div></footer>
+<script>
+const WA='https://wa.me/917067763466?text=';
+const $=(s,r=document)=>r.querySelector(s);
+$('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+const S=[
+['found','Google Business Profile','Set up and manage your listing so it is complete and trusted.'],
+['found','Google Maps Optimization','Better categories, photos and posts to rank higher on Maps.'],
+['found','Local SEO','Be visible for “near me” searches in your area.'],
+['pro','Business Websites','Fast, mobile-first sites that explain what you do.'],
+['pro','Restaurant Websites','Menu, timings, location and ordering in one place.'],
+['pro','Landing Pages','One focused page for one offer or campaign.'],
+['pro','Portfolio Websites','Show your work beautifully for freelancers and creators.'],
+['pro','QR Digital Menu','A scan-and-view menu you can update any time.'],
+['pro','Digital Branding','Logo, colors and tone that look consistent everywhere.'],
+['pro','Graphic Design','Posts, banners and print designs in your brand style.'],
+['grow','Social Media Management','Planned content and posting on your accounts.'],
+['grow','Instagram Reels','Short videos made to get attention locally.'],
+['grow','Promotional Videos','Offer and brand videos for ads and social media.'],
+['grow','AI Content Creation','Captions, scripts and visuals made faster with AI.'],
+['grow','WhatsApp Marketing','Broadcasts and quick replies that bring customers back.'],
+['grow','Business Automation','Remove repetitive work like follow-ups and replies.'],
+['grow','Business Consultation','One-to-one advice on your online growth plan.']];
+const CAT={all:'All',found:'Get found',pro:'Look professional',grow:'Grow and automate'};
+// services
+function svc(f){$('#svc').innerHTML=S.filter(s=>f==='all'||s[0]===f).map(s=>`<div class="card"><span class="tag">${CAT[s[0]]}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f))}
+$('#tabs').innerHTML=Object.keys(CAT).map(k=>`<button data-f="${k}">${CAT[k]}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>svc(b.dataset.f));
+svc('all');
+</script>
+</body>
+</html>

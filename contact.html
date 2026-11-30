@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | Jay Digital Marketing Hub™</title>
+<meta name="description" content="Get a free business check on WhatsApp.">
+<link rel="icon" href="logo-j.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top dark"><div class="wrap bar">
+  <a class="logo" href="index.html"><img src="logo-j.png" alt="" width="38" height="38"><span>Jay Digital Marketing Hub<sup>™</sup></span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav id="nav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="packages.html">Packages</a><a href="work.html">Work</a><a href="about.html">About</a><a class="btn" href="contact.html">Get a quote</a></nav>
+</div></header>
+<main>
+  <div class="dark head"><div class="wrap"><h1>Get a free business check</h1><p class="lead">Tell us about your business. We reply on WhatsApp.</p></div></div>
+  <div class="wrap"><section class="sec"><div class="grid g2">
+    <form id="cf"><label class="f">Your name<input name="name" required autocomplete="name"></label>
+      <label class="f">Business name<input name="biz" required></label>
+      <label class="f">Business type<select name="type"><option>Restaurant or café</option><option>Retail shop</option><option>Salon or clinic</option><option>Other</option></select></label>
+      <label class="f">Interested in<select name="svc"><option>Not sure yet</option><option>Starter package</option><option>Growth package</option><option>Premium package</option><option>Custom quote</option></select></label>
+      <label class="f">Message (optional)<textarea name="msg" rows="3"></textarea></label>
+      <button class="btn" type="submit">Send on WhatsApp</button><a id="fwa" target="_blank" rel="noopener" hidden>wa</a></form>
+    <div><div class="card" style="margin-bottom:16px"><h3>Talk directly</h3><p><a href="https://wa.me/917067763466">WhatsApp 70677 63466</a><br><a href="tel:+917067763466">Call +91 70677 63466</a><br><a href="https://www.instagram.com/jaymarketinghub_/" target="_blank" rel="noopener">Instagram @jaymarketinghub_</a></p></div>
+      <details><summary>How long does a website take?</summary><p>A one-page site usually takes 3 to 5 days once we have your content. Larger sites take longer, and we agree on a date up front.</p></details>
+      <details><summary>Can you guarantee the #1 Google spot?</summary><p>No. Nobody honest can. We fix everything you control: profile, photos, reviews, keywords and website.</p></details>
+      <details><summary>Do I own my website and Google profile?</summary><p>Yes. Your Google Business Profile stays in your account, and we work with manager access.</p></details>
+      <details><summary>What do you need to start?</summary><p>Business name, location, timings, photos and your menu or service list.</p></details>
+    </div></div></section></div>
+</main>
+<footer class="dark"><div class="wrap cols">
+  <div><div class="box"><img src="omadhava-footer.jpg" alt="Omadhava™: Innovate, Build, Grow" width="210"></div><p>Jay Digital Marketing Hub™ is a product of Omadhava™.</p></div>
+  <div><a href="index.html">Home</a><a href="services.html">Services</a><a href="packages.html">Packages</a><a href="work.html">Work</a><a href="about.html">About</a></div>
+  <div><a href="https://wa.me/917067763466">WhatsApp</a><a href="tel:+917067763466">+91 70677 63466</a><a href="https://www.instagram.com/jaymarketinghub_/" target="_blank" rel="noopener">@jaymarketinghub_</a><p>© 2026 Omadhava™</p></div>
+</div></footer>
+<script>
+const WA='https://wa.me/917067763466?text=';
+const $=(s,r=document)=>r.querySelector(s);
+$('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+// contact form
+$('#cf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),a=$('#fwa');
+ a.href=WA+encodeURIComponent(`Hi Jay, I’m ${f.get('name')} from ${f.get('biz')} (${f.get('type')}).\nInterested in: ${f.get('svc')}.\n${f.get('msg')||''}`);a.click()};
+</script>
+</body>
+</html>

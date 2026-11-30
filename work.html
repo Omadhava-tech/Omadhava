@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work | Jay Digital Marketing Hub™</title>
+<meta name="description" content="Concept demos including an interactive QR digital menu.">
+<link rel="icon" href="logo-j.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top dark"><div class="wrap bar">
+  <a class="logo" href="index.html"><img src="logo-j.png" alt="" width="38" height="38"><span>Jay Digital Marketing Hub<sup>™</sup></span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav id="nav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="packages.html">Packages</a><a href="work.html" class="on">Work</a><a href="about.html">About</a><a class="btn" href="contact.html">Get a quote</a></nav>
+</div></header>
+<main>
+  <div class="dark head"><div class="wrap"><h1>Work</h1><p class="lead">Concept demos showing how we build. Real client projects will appear here as they launch.</p></div></div>
+  <div class="wrap"><section class="sec"><div class="grid g2" style="align-items:center">
+    <div><span class="tag">Interactive demo</span><h2>QR digital menu</h2><p class="sub">Customers scan the code on the table and see an always up-to-date menu. No app, no printing costs every time a price changes.</p>
+      <div class="grid"><div class="card"><h3>Restaurant website</h3><p>Menu, location, photos and WhatsApp ordering on one fast page. Concept demo.</p></div><div class="card"><h3>Offer landing page</h3><p>One page for one goal, such as booking a table or a festival offer. Concept demo.</p></div></div></div>
+    <div class="phone"><h3>Spice Garden</h3><div class="seg" id="mtabs" role="group" aria-label="Menu category"></div><div id="mitems"></div></div>
+  </div></section></div>
+</main>
+<footer class="dark"><div class="wrap cols">
+  <div><div class="box"><img src="omadhava-footer.jpg" alt="Omadhava™: Innovate, Build, Grow" width="210"></div><p>Jay Digital Marketing Hub™ is a product of Omadhava™.</p></div>
+  <div><a href="index.html">Home</a><a href="services.html">Services</a><a href="packages.html">Packages</a><a href="work.html">Work</a><a href="about.html">About</a></div>
+  <div><a href="https://wa.me/917067763466">WhatsApp</a><a href="tel:+917067763466">+91 70677 63466</a><a href="https://www.instagram.com/jaymarketinghub_/" target="_blank" rel="noopener">@jaymarketinghub_</a><p>© 2026 Omadhava™</p></div>
+</div></footer>
+<script>
+const WA='https://wa.me/917067763466?text=';
+const $=(s,r=document)=>r.querySelector(s);
+$('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+// QR menu demo
+const M={Starters:[['Paneer Tikka',220],['Veg Spring Rolls',160],['Hara Bhara Kebab',180]],Mains:[['Butter Paneer',260],['Dal Tadka',190],['Veg Biryani',230]],Drinks:[['Masala Chai',40],['Cold Coffee',120],['Fresh Lime',70]]};
+function menu(k){$('#mitems').innerHTML=M[k].map(i=>`<div class="item"><span>${i[0]}</span><span>₹${i[1]}</span></div>`).join('');
+ document.querySelectorAll('#mtabs button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k))}
+$('#mtabs').innerHTML=Object.keys(M).map(k=>`<button>${k}</button>`).join('');
+document.querySelectorAll('#mtabs button').forEach(b=>b.onclick=()=>menu(b.textContent));
+menu('Starters');
+</script>
+</body>
+</html>

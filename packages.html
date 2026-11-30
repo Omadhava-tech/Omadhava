@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Packages | Jay Digital Marketing Hub™</title>
+<meta name="description" content="Starter, Growth and Premium packages, plus a custom quote builder.">
+<link rel="icon" href="logo-j.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top dark"><div class="wrap bar">
+  <a class="logo" href="index.html"><img src="logo-j.png" alt="" width="38" height="38"><span>Jay Digital Marketing Hub<sup>™</sup></span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav id="nav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="packages.html" class="on">Packages</a><a href="work.html">Work</a><a href="about.html">About</a><a class="btn" href="contact.html">Get a quote</a></nav>
+</div></header>
+<main>
+  <div class="dark head"><div class="wrap"><h1>Packages</h1><p class="lead">Fixed scope and clear deliverables. Pricing is shared after a free check, so you only pay for what you need.</p></div></div>
+  <div class="wrap">
+    <section class="sec"><div class="grid g3">
+      <div class="card"><h3>Starter</h3><p>For shops just going online.</p></div>
+      <div class="card pop"><h3>Growth</h3><p>For restaurants and cafés that want more local customers.</p></div>
+      <div class="card"><h3>Premium</h3><p>For brands that want us to run their growth every month.</p></div></div></section>
+    <section class="sec"><h2>Compare</h2><div class="scroll" style="margin-top:14px"><table><thead><tr><th>Included</th><th>Starter</th><th>Growth</th><th>Premium</th></tr></thead><tbody id="cmp"></tbody></table></div></section>
+    <section class="sec"><h2>Build your own quote</h2><p class="sub">Pick what you need. We’ll turn it into a clear quote on WhatsApp.</p>
+      <div class="picks" id="picks"></div>
+      <p id="selct" style="margin:16px 0;color:var(--muted)"></p>
+      <a class="btn" id="qlink" href="contact.html" target="_blank" rel="noopener">Request quote on WhatsApp</a></section>
+  </div>
+</main>
+<footer class="dark"><div class="wrap cols">
+  <div><div class="box"><img src="omadhava-footer.jpg" alt="Omadhava™: Innovate, Build, Grow" width="210"></div><p>Jay Digital Marketing Hub™ is a product of Omadhava™.</p></div>
+  <div><a href="index.html">Home</a><a href="services.html">Services</a><a href="packages.html">Packages</a><a href="work.html">Work</a><a href="about.html">About</a></div>
+  <div><a href="https://wa.me/917067763466">WhatsApp</a><a href="tel:+917067763466">+91 70677 63466</a><a href="https://www.instagram.com/jaymarketinghub_/" target="_blank" rel="noopener">@jaymarketinghub_</a><p>© 2026 Omadhava™</p></div>
+</div></footer>
+<script>
+const WA='https://wa.me/917067763466?text=';
+const $=(s,r=document)=>r.querySelector(s);
+$('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+const S=[
+['found','Google Business Profile','Set up and manage your listing so it is complete and trusted.'],
+['found','Google Maps Optimization','Better categories, photos and posts to rank higher on Maps.'],
+['found','Local SEO','Be visible for “near me” searches in your area.'],
+['pro','Business Websites','Fast, mobile-first sites that explain what you do.'],
+['pro','Restaurant Websites','Menu, timings, location and ordering in one place.'],
+['pro','Landing Pages','One focused page for one offer or campaign.'],
+['pro','Portfolio Websites','Show your work beautifully for freelancers and creators.'],
+['pro','QR Digital Menu','A scan-and-view menu you can update any time.'],
+['pro','Digital Branding','Logo, colors and tone that look consistent everywhere.'],
+['pro','Graphic Design','Posts, banners and print designs in your brand style.'],
+['grow','Social Media Management','Planned content and posting on your accounts.'],
+['grow','Instagram Reels','Short videos made to get attention locally.'],
+['grow','Promotional Videos','Offer and brand videos for ads and social media.'],
+['grow','AI Content Creation','Captions, scripts and visuals made faster with AI.'],
+['grow','WhatsApp Marketing','Broadcasts and quick replies that bring customers back.'],
+['grow','Business Automation','Remove repetitive work like follow-ups and replies.'],
+['grow','Business Consultation','One-to-one advice on your online growth plan.']];
+// compare
+const C=[['Google Business Profile',1,1,1],['Website','1 page','Multi-section','Full site'],['Logo and brand colors',1,1,1],['QR digital menu',0,1,1],['Local SEO and Maps',0,1,1],['Social media and Reels',0,0,1],['Automation and consultation',0,0,1]];
+const mk=v=>v===1?'✓':v===0?'–':v;
+$('#cmp').innerHTML=C.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${mk(v)}</td>`).join('')}</tr>`).join('');
+// quote builder
+$('#picks').innerHTML=S.map((s,i)=>`<label><input type="checkbox" value="${i}">${s[1]}</label>`).join('');
+function quote(){const c=[...document.querySelectorAll('#picks input:checked')].map(i=>S[i.value][1]);
+ $('#selct').textContent=c.length?c.length+' selected: '+c.join(', '):'Nothing selected yet.';
+ $('#qlink').href=WA+encodeURIComponent('Hi Jay, I would like a quote for: '+(c.join(', ')||'your services')+'.')}
+$('#picks').onchange=quote;
+quote();
+</script>
+</body>
+</html>

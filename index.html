@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jay Digital Marketing Hub™ | Digital marketing for local businesses</title>
+<meta name="description" content="Websites, Google Maps, QR menus and social media for restaurants and local businesses.">
+<link rel="icon" href="logo-j.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top dark"><div class="wrap bar">
+  <a class="logo" href="index.html"><img src="logo-j.png" alt="" width="38" height="38"><span>Jay Digital Marketing Hub<sup>™</sup></span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav id="nav"><a href="index.html" class="on">Home</a><a href="services.html">Services</a><a href="packages.html">Packages</a><a href="work.html">Work</a><a href="about.html">About</a><a class="btn" href="contact.html">Get a quote</a></nav>
+</div></header>
+<main>
+  <div class="dark"><div class="wrap hero">
+    <div>
+      <h1>Be the first business people find on Google.</h1>
+      <p class="lead">Websites, Google Maps, QR menus and social media for restaurants and local businesses. Built to bring real customers, not just likes.</p>
+      <div class="row"><a class="btn" href="contact.html">Get a free business check</a><a class="btn ghost" href="services.html">See services</a></div>
+    </div>
+    <div class="widget">
+      <div class="seg" role="group" aria-label="Listing before or after"><button data-s="before" aria-pressed="true">Before</button><button data-s="after" aria-pressed="false">After</button></div>
+      <div class="lst" id="lst" aria-live="polite"></div>
+      <p class="cap">Example listing for illustration.</p>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <section class="sec"><h2>One partner for your whole online presence</h2><p class="sub">Most local businesses use three different people for a website, Google and social media. We handle all of it together.</p>
+      <div class="grid g3">
+        <div class="card"><h3>Get found</h3><p>Google Business Profile, Maps and local SEO so nearby customers see you first.</p></div>
+        <div class="card"><h3>Look professional</h3><p>Websites, QR menus and branding that match the quality of your business.</p></div>
+        <div class="card"><h3>Grow and automate</h3><p>Reels, AI content and WhatsApp marketing that keep customers coming back.</p></div>
+      </div></section>
+    <section class="sec"><h2>How it works</h2><p class="sub">From first message to live in a few days.</p>
+      <ol class="steps"><li><b>1. Talk</b><span>Tell us about your business on WhatsApp.</span></li><li><b>2. Plan</b><span>We suggest a package and share a clear scope.</span></li><li><b>3. Build</b><span>We design, write and set everything up.</span></li><li><b>4. Launch</b><span>You go live and we help you grow.</span></li></ol></section>
+    <div class="cta"><img src="logo-j.png" alt="Jay Digital Marketing Hub logo"><h2>See how your business looks online</h2><p>Send your business name. We’ll review your Google and Instagram presence for free.</p><div class="row"><a class="btn" href="contact.html">Get a free check</a></div></div>
+  </div>
+</main>
+<footer class="dark"><div class="wrap cols">
+  <div><div class="box"><img src="omadhava-footer.jpg" alt="Omadhava™: Innovate, Build, Grow" width="210"></div><p>Jay Digital Marketing Hub™ is a product of Omadhava™.</p></div>
+  <div><a href="index.html">Home</a><a href="services.html">Services</a><a href="packages.html">Packages</a><a href="work.html">Work</a><a href="about.html">About</a></div>
+  <div><a href="https://wa.me/917067763466">WhatsApp</a><a href="tel:+917067763466">+91 70677 63466</a><a href="https://www.instagram.com/jaymarketinghub_/" target="_blank" rel="noopener">@jaymarketinghub_</a><p>© 2026 Omadhava™</p></div>
+</div></footer>
+<script>
+const WA='https://wa.me/917067763466?text=';
+const $=(s,r=document)=>r.querySelector(s);
+$('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+// before / after
+const L={before:{r:'3.1',n:14,c:'bad',m:'✕',rows:['Photos: none added','Hours: not listed','Menu: missing','Website: missing','Reviews: no replies']},
+after:{r:'4.7',n:126,c:'ok',m:'✓',rows:['Photos: 24 fresh photos','Hours: updated, with holidays','Menu: QR menu linked','Website: mobile-friendly','Reviews: every one answered']}};
+function showL(k){const d=L[k];$('#lst').innerHTML=`<div class="lst"><h3>Spice Garden Restaurant</h3><div class="meta"><span class="stars">${'★'.repeat(Math.round(d.r))}${'☆'.repeat(5-Math.round(d.r))}</span> ${d.r} (${d.n} reviews)</div><ul class="${d.c}">${d.rows.map(t=>`<li><b>${d.m}</b>${t}</li>`).join('')}</ul></div>`;
+ document.querySelectorAll('.widget .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k))}
+document.querySelectorAll('.widget .seg button').forEach(b=>b.onclick=()=>showL(b.dataset.s));
+showL('before');
+</script>
+</body>
+</html>
